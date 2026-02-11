@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Sreya 💖</title>
+<style>
+
+body {
+    margin:0;
+    font-family: 'Courier New', cursive;
+    text-align:center;
+    background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+    overflow-x:hidden;
+    color:white;
+}
+
+h1 {
+    margin-top:60px;
+    font-size:3em;
+}
+
+button {
+    padding:15px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:50px;
+    margin:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yesBtn {
+    background:#ff4b7d;
+    color:white;
+}
+
+#noBtn {
+    background:white;
+    color:#ff4b7d;
+}
+
+button:hover {
+    transform:scale(1.1);
+}
+
+#countdown {
+    margin-top:20px;
+    font-size:1.3em;
+}
+
+#memorySection {
+    margin-top:40px;
+    display:none;
+}
+
+.slideshow img {
+    width:300px;
+    height:300px;
+    border-radius:20px;
+    display:none;
+    margin:auto;
+}
+
+#letterPopup {
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    color:#ff4b7d;
+    padding:30px;
+    border-radius:20px;
+    width:300px;
+}
+
+.rose {
+    position:fixed;
+    top:-10px;
+    font-size:25px;
+    animation:fall 6s linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh); }
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Sreya 💕</h1>
+<h2>Will you be my Valentine?</h2>
+
+<div id="countdown"></div>
+
+<button id="yesBtn">Yes 💖</button>
+<button id="noBtn">No 🙈</button>
+
+<div id="memorySection">
+    <h2>Our First Memory 💭</h2>
+    <p id="typewriter"></p>
+
+    <div class="slideshow">
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+    </div>
+
+    <h3>From Dheeraj 💖</h3>
+</div>
+
+<div id="letterPopup">
+    <h3>My Love Letter 💌</h3>
+    <p>
+        Sreya,  
+        You make my world brighter every single day.  
+        Every laugh, every memory, every moment with you makes 
+        makes blush just by thinking about them. i get lost into
+        a trance when ever I look into your eyes, we might have 
+        our fair share of differences but trust me i still do love u and i always will cutu</u> 💖
+    </p>
+    <button onclick="closeLetter()">Close 💕</button>
+</div>
+
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// Countdown
+const valentine = new Date("Feb 14, 2026 00:00:00").getTime();
+setInterval(() => {
+    const now = new Date().getTime();
+    const distance = valentine - now;
+    const days = Math.floor(distance / (1000*60*60*24));
+    document.getElementById("countdown").innerHTML =
+    "Countdown: " + days + " days 💘";
+},1000);
+
+// Yes button
+document.getElementById("yesBtn").onclick = function() {
+    document.getElementById("memorySection").style.display="block";
+    document.getElementById("letterPopup").style.display="block";
+    startFireworks();
+    startTypewriter();
+    startSlideshow();
+}
+
+// No button runs away
+document.getElementById("noBtn").onmouseover = function() {
+    this.style.position="absolute";
+    this.style.left=Math.random()*window.innerWidth+"px";
+    this.style.top=Math.random()*window.innerHeight+"px";
+}
+
+// Typewriter effect
+function startTypewriter(){
+    const text="I still remember the first time we talked… you were crying and i could litrally feel someting that i never felt right away 💖";
+    let i=0;
+    function typing(){
+        if(i<text.length){
+            document.getElementById("typewriter").innerHTML+=text.charAt(i);
+            i++;
+            setTimeout(typing,50);
+        }
+    }
+    typing();
+}
+
+// Slideshow
+function startSlideshow(){
+    let slides=document.querySelectorAll(".slideshow img");
+    let index=0;
+    slides[0].style.display="block";
+    setInterval(()=>{
+        slides[index].style.display="none";
+        index=(index+1)%slides.length;
+        slides[index].style.display="block";
+    },2000);
+}
+
+// Floating roses
+setInterval(()=>{
+    let rose=document.createElement("div");
+    rose.className="rose";
+    rose.innerHTML="🌹";
+    rose.style.left=Math.random()*100+"vw";
+    document.body.appendChild(rose);
+    setTimeout(()=>rose.remove(),6000);
+},500);
+
+// Fireworks
+function startFireworks(){
+    for(let i=0;i<50;i++){
+        let heart=document.createElement("div");
+        heart.innerHTML="💖";
+        heart.style.position="absolute";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.top=Math.random()*100+"vh";
+        heart.style.fontSize="30px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),2000);
+    }
+}
+
+function closeLetter(){
+    document.getElementById("letterPopup").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
